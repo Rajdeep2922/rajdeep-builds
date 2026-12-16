@@ -60,43 +60,31 @@ export function MenuToggleIcon({ open }) {
   );
 }
 
-export function PauseGlyphIcon({ paused }) {
-  return (
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-      {paused ? (
-        <path d="M2.5 1.8L8.2 5L2.5 8.2V1.8Z" fill="currentColor" />
-      ) : (
-        <>
-          <rect x="2.2" y="1.8" width="1.9" height="6.4" fill="currentColor" />
-          <rect x="5.9" y="1.8" width="1.9" height="6.4" fill="currentColor" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-export function ReplayIcon({ className = '' }) {
+export function StepArrowIcon({ direction = 'right', className = '' }) {
   return (
     <svg
       className={className}
-      width="11"
+      width="13"
       height="11"
-      viewBox="0 0 12 12"
+      viewBox="0 0 13 11"
       fill="none"
       aria-hidden="true"
     >
-      <path
-        d="M2.1 5.5A3.9 3.9 0 1 1 3.1 8.6"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="square"
-      />
-      <path
-        d="M1.6 3.1V5.7H4.2"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="square"
-      />
+      {direction === 'left' ? (
+        <path
+          d="M11.5 5.5H1.75M1.75 5.5L5.5 1.75M1.75 5.5L5.5 9.25"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="square"
+        />
+      ) : (
+        <path
+          d="M1.5 5.5H11.25M11.25 5.5L7.5 1.75M11.25 5.5L7.5 9.25"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="square"
+        />
+      )}
     </svg>
   );
 }

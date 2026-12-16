@@ -3,7 +3,13 @@ import { HERO_CONTENT } from '../data/heroContent';
 import { ArrowUpRightIcon, MenuToggleIcon, MonogramMark } from './Icons';
 import './Header.css';
 
-export function Header() {
+const NAV_ITEMS = [
+  { id: 'about', label: 'ABOUT', href: '#about' },
+  { id: 'work', label: 'WORK', href: '#work' },
+  { id: 'contact', label: 'CONTACT', href: '#contact' },
+];
+
+export function Header({ onNavigateSection, onOpenTalk }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef(null);
   const firstLinkRef = useRef(null);
@@ -24,6 +30,34 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  const handleLinkClick = (event, sectionId) => {
+    setMenuOpen(false);
+    const target = document.getElementById(sectionId);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (onNavigateSection) {
+      event.preventDefault();
+      onNavigateSection(sectionId);
+    }
+  };
+
+  const handleTalkClick = (event) => {
+    setMenuOpen(false);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      event.preventDefault();
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (onOpenTalk) {
+      event.preventDefault();
+      onOpenTalk();
+    }
+  };
+
   return (
     <header className="cinema-header" data-cinema-chrome>
       <a className="skip-link" href="#main-content">
@@ -31,51 +65,49 @@ export function Header() {
       </a>
 
       <div className="cinema-header__inner">
-        <div className="cinema-header__brand">
-          <MonogramMark className="cinema-header__mark" />
-          <div className="cinema-header__status">
-            <span className="cinema-header__dot" aria-hidden="true" />
-            <span>{HERO_CONTENT.availability}</span>
-          </div>
-        </div>
-
-        <nav className="cinema-header__nav" aria-label="Primary links">
-          <a
-            className="cinema-header__link"
-            href={HERO_CONTENT.moneyLenderUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>Money Lender</span>
-            <ArrowUpRightIcon />
-          </a>
-
-          <a
-            className="cinema-header__link"
-            href={HERO_CONTENT.linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>LinkedIn</span>
-            <ArrowUpRightIcon />
-          </a>
-
-          <a className="cinema-header__link" href={`mailto:${HERO_CONTENT.email}`}>
-            <span>Email</span>
-          </a>
-        </nav>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          className="cinema-header__toggle"
-          aria-expanded={menuOpen}
-          aria-controls="cinema-mobile-drawer"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((prev) => !prev)}
+        <a
+          className="cinema-header__brand"
+          href="#main-content"
+          aria-label="Rajdeep Singh — Back to top"
         >
-          <MenuToggleIcon open={menuOpen} />
-        </button>
+          <MonogramMark className="cinema-header__mark" />
+        </a>
+
+        <div className="cinema-header__actions">
+          <nav className="cinema-header__nav" aria-label="Primary navigation">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                className="cinema-header__link"
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.id)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <a
+            className="cinema-header__cta"
+            href={`mailto:${HERO_CONTENT.email}`}
+            onClick={handleTalkClick}
+          >
+            <span>LET&apos;S TALK</span>
+            <ArrowUpRightIcon className="cinema-header__cta-icon" />
+          </a>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="cinema-header__toggle"
+            aria-expanded={menuOpen}
+            aria-controls="cinema-mobile-drawer"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <MenuToggleIcon open={menuOpen} />
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
@@ -85,51 +117,26 @@ export function Header() {
           aria-label="Mobile menu"
         >
           <div className="cinema-drawer__inner">
-            <div className="cinema-drawer__meta">
-              <span className="cinema-header__dot" aria-hidden="true" />
-              <span>{HERO_CONTENT.availability}</span>
-            </div>
-
-            <a
-              ref={firstLinkRef}
-              className="cinema-drawer__link"
-              href={HERO_CONTENT.moneyLenderUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>Money Lender App</span>
-              <ArrowUpRightIcon />
-            </a>
-
-            <a
-              className="cinema-drawer__link"
-              href={HERO_CONTENT.quickChatUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>Quick Chat</span>
-              <ArrowUpRightIcon />
-            </a>
-
-            <a
-              className="cinema-drawer__link"
-              href={HERO_CONTENT.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRightIcon />
-            </a>
+            {NAV_ITEMS.map((item, idx) => (
+              <a
+                key={item.id}
+                ref={idx === 0 ? firstLinkRef : undefined}
+                className="cinema-drawer__link"
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.id)}
+              >
+                <span>{item.label}</span>
+                <ArrowUpRightIcon />
+              </a>
+            ))}
 
             <a
               className="cinema-drawer__cta"
               href={`mailto:${HERO_CONTENT.email}`}
-              onClick={() => setMenuOpen(false)}
+              onClick={handleTalkClick}
             >
-              Email {HERO_CONTENT.email}
+              <span>LET&apos;S TALK</span>
+              <ArrowUpRightIcon />
             </a>
           </div>
         </nav>

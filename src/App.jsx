@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Intro, hasCompletedIntro, markIntroCompleted } from './components/Intro';
+import { NavDrawer } from './components/NavDrawer';
 
 export const PLAY_INTRO_ONCE_PER_SESSION = false;
 
@@ -13,6 +14,8 @@ export function App() {
     PLAY_INTRO_ONCE_PER_SESSION ? hasCompletedIntro() : false
   );
   const [chromeVisible, setChromeVisible] = useState(false);
+  const [drawerPanel, setDrawerPanel] = useState(null);
+  const [activeProjectIndex, setActiveProjectIndex] = useState(null);
 
   const handleIntroTransitionStart = useCallback(() => {
     setHeroReady(true);
@@ -39,11 +42,28 @@ export function App() {
         />
       )}
       <div inert={!heroReady} aria-hidden={!heroReady}>
-        <Header />
+        <Header
+          onNavigateSection={(sectionId) => setDrawerPanel(sectionId)}
+          onOpenTalk={() => setDrawerPanel('contact')}
+        />
         <main id="main-content">
-          <Hero ready={heroReady} onChromeVisibilityChange={setChromeVisible} />
+          <Hero
+            ready={heroReady}
+            activeIndex={activeProjectIndex}
+            onSelectProject={setActiveProjectIndex}
+            onOpenWorkDetails={() => setDrawerPanel('work')}
+            onChromeVisibilityChange={setChromeVisible}
+          />
         </main>
       </div>
+
+      <NavDrawer
+        panel={drawerPanel}
+        activeProjectIndex={activeProjectIndex}
+        onSelectPanel={setDrawerPanel}
+        onSelectHeroProject={(idx) => setActiveProjectIndex(idx)}
+        onClose={() => setDrawerPanel(null)}
+      />
     </div>
   );
 }

@@ -13,9 +13,13 @@ export const HERO_CONTENT = {
   availability: 'Open to remote internships',
   email: 'dk708362@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/rajdeep-singh-3900b12b9/',
+  githubUrl: 'https://github.com/Rajdeep2922',
   moneyLenderUrl: 'https://money-lender-app.vercel.app',
   quickChatUrl: 'https://mern-chatbox.vercel.app',
-  locationNote: "Developer · BCA '28 · West Bengal, IN",
+  aboutHeadline:
+    "I turned loan workflows into a working product. Now I'm building AI that stays local.",
+  aboutSummary:
+    'Rajdeep Singh is a full-stack developer based in Andal, West Bengal (BCA ’28), building production MERN web platforms and local-first Rust/Tauri desktop AI software.',
   portrait: {
     src: portraitCutout,
     width: 974,
@@ -64,22 +68,31 @@ export const HERO_CONTENT = {
     {
       id: 'money-lender',
       code: '01',
-      label: 'MONEY LENDER',
+      label: 'Money Lender',
+      period: 'Nov 2025 – Jan 2026',
       subtitle: 'Loan Management Platform · Portfolio & Dual-Portal RBAC',
+      summary:
+        'Dual-portal P2P loan management platform automating origination, EMI scheduling, foreclosure, and NOC PDFs—with 93% faster MongoDB queries and 75% smaller frontend bundles.',
       href: 'https://money-lender-app.vercel.app',
     },
     {
       id: 'meetmind-ai',
       code: '02',
-      label: 'MEETMIND AI',
+      label: 'MeetMind AI',
+      period: 'Oct 2026 – Present',
       subtitle: 'Offline Desktop Assistant · Rust, Tauri 2 & Local CUDA',
+      summary:
+        '100% offline Windows AI meeting assistant featuring dual-track WASAPI capture, CUDA-accelerated Whisper transcription, CPU speaker diarization, and grounded local summaries.',
       href: null,
     },
     {
       id: 'quick-chat',
       code: '03',
-      label: 'QUICK CHAT',
+      label: 'Quick Chat',
+      period: 'Jan 2026 – Feb 2026',
       subtitle: 'MERN + Socket.IO Messaging · Real-Time Presence & Media',
+      summary:
+        'Full-stack real-time chat platform with Socket.IO bidirectional messaging, online/offline presence indicators, unread notifications, JWT auth, and Cloudinary media uploads.',
       href: 'https://mern-chatbox.vercel.app',
     },
   ],
