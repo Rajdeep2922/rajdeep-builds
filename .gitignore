@@ -1,0 +1,28 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+.vercel
+
+# Environment & local files
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Local agent tooling & visual reference assets
+.agent/
+.agents/
+.impeccable/
+refrence/
+skills-lock.json

@@ -1,0 +1,804 @@
+.cinema-app [data-cinema-chrome] {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinema-app.is-chrome-visible [data-cinema-chrome] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cinema-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1080px;
+  overflow: hidden;
+  background-color: var(--bg-plaster);
+  isolation: isolate;
+}
+
+/* Pre-timeline initial hidden states — zero FOUC */
+[data-scene-glow],
+[data-scene-reticle],
+[data-scene-portrait-rise],
+[data-scene-aura],
+[data-scene-proj],
+[data-scene-plinth],
+[data-scene-bottom-rule],
+[data-scene-name-word],
+[data-scene-dot],
+[data-scene-hud] {
+  opacity: 0;
+}
+
+/* Layer 0: Warm Sunlit Limestone, Directional Golden Haze & Architectural Texture */
+.cinema-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 46% 42% at 50% 24%, rgba(250, 246, 239, 0.96) 0%, rgba(246, 240, 230, 0.25) 62%, transparent 86%),
+    radial-gradient(ellipse 56% 52% at 72% 18%, rgba(226, 186, 134, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 46% at 14% 26%, rgba(214, 176, 128, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 115% 95% at 50% 34%, #eae3d8 22%, #cbbca8 62%, #4a3a2d 94%, #1e1712 100%);
+  pointer-events: none;
+}
+
+.cinema-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Centered Architectural Halo Circle & Crosshair Reticle */
+.cinema-reticle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: clamp(540px, 56vw, 840px);
+  height: clamp(410px, 68svh, 640px);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cinema-reticle__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Layer 1: Multi-Depth 3D Perspective Project World Behind Portrait */
+.cinema-world {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  perspective: 1500px;
+  perspective-origin: 50% 42%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cinema-plane {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.cinema-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.cinema-panel__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.06;
+  background: rgba(235, 227, 215, 0.78);
+  will-change: opacity;
+}
+
+.cinema-panel__veil--dark {
+  opacity: 0.04;
+  background: rgba(26, 21, 18, 0.74);
+}
+
+.cinema-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Window frame polish matching sunlit editorial glass screens */
+.cinema-panel--window {
+  border: 1px solid rgba(25, 22, 20, 0.22);
+  box-shadow:
+    0 24px 60px rgba(25, 22, 20, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  background: #f4efe6;
+}
+
+.cinema-window-bar {
+  height: 22px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(242, 236, 227, 0.96), rgba(232, 225, 214, 0.92));
+  border-bottom: 1px solid rgba(25, 22, 20, 0.12);
+}
+
+.cinema-window-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.cinema-window-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(25, 22, 20, 0.28);
+}
+
+.cinema-window-title {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(25, 22, 20, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-panel__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+/* Subtle sunlit paper warming glaze on projection windows */
+.cinema-panel--light {
+  background: #f2ebe0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.38) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.38) 84%, transparent 100%);
+}
+
+.cinema-panel--dark {
+  border: 1px solid rgba(255, 230, 194, 0.24);
+  box-shadow: 0 20px 44px rgba(16, 12, 9, 0.34);
+  background: #171514;
+}
+
+.cinema-panel--soft {
+  border: 1px solid rgba(25, 22, 20, 0.12);
+  filter: blur(1.8px) contrast(0.92);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+}
+
+/* 1. Back-Left Depth: Genuine Dark Money Lender Live Portal */
+.cinema-plane--back-left {
+  left: 16.5%;
+  top: 10%;
+  width: clamp(235px, 26.5vw, 380px);
+  z-index: 1;
+}
+
+.cinema-plane--back-left .cinema-panel {
+  aspect-ratio: 16 / 10.5;
+  transform: rotateY(15deg) rotateZ(-2deg);
+  filter: blur(0.6px) contrast(0.96);
+  opacity: 0.8;
+}
+
+.cinema-plane--back-left img {
+  object-position: 18% 12%;
+}
+
+/* 2. Back-Right Blurred MeetMind Readiness Pane (mirrored to Back-Left) */
+.cinema-plane--back-dash {
+  right: 16.5%;
+  top: 10%;
+  width: clamp(235px, 26.5vw, 380px);
+  z-index: 1;
+}
+
+.cinema-plane--back-dash .cinema-panel {
+  aspect-ratio: 16 / 10.5;
+  transform: rotateY(-15deg) rotateZ(2deg);
+  opacity: 0.72;
+}
+
+/* 3. Lower-Left Foreground Dark Money Lender Panel (mirrored to QuickChat) */
+.cinema-plane--back-dark {
+  left: 2.4%;
+  top: clamp(325px, 50.5svh, 456px);
+  width: clamp(235px, min(25.8vw, 41svh), 372px);
+  z-index: 5;
+}
+
+.cinema-plane--back-dark .cinema-panel {
+  aspect-ratio: 1006 / 752;
+  height: auto;
+  border: 1px solid rgba(255, 224, 185, 0.24);
+  background: #0d121d;
+  box-shadow: 18px 20px 48px rgba(16, 12, 9, 0.44);
+  transform: rotateY(18deg);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+  opacity: 1;
+}
+
+/* 4. Primary Left Money Lender Dashboard (mirrored evenly around portrait axis) */
+.cinema-plane--ml {
+  left: 2.2%;
+  top: 17.5%;
+  width: clamp(305px, 38.8vw, 558px);
+  z-index: 4;
+}
+
+.cinema-plane--ml .cinema-panel {
+  transform: rotateY(16deg) rotateZ(-0.5deg);
+  filter: sepia(0.1) contrast(0.96) brightness(0.97);
+  opacity: 1;
+}
+
+.cinema-plane--ml img {
+  object-position: left top;
+}
+
+/* 5. Primary Right MeetMind AI Interface (mirrored evenly around portrait axis) */
+.cinema-plane--mm {
+  right: 2.2%;
+  top: 17.5%;
+  width: clamp(305px, 38.8vw, 558px);
+  z-index: 4;
+}
+
+.cinema-plane--mm .cinema-panel {
+  transform: rotateY(-16deg) rotateZ(0.5deg);
+  filter: sepia(0.1) contrast(0.96) brightness(0.97);
+  opacity: 1;
+}
+
+.cinema-plane--mm img {
+  object-position: left top;
+}
+
+/* 6. Lower-Right Foreground Quick Chat Workspace (mirrored to Lower-Left Dark Panel) */
+.cinema-plane--qc {
+  right: 2.4%;
+  top: clamp(325px, 50.5svh, 456px);
+  width: clamp(235px, min(25.8vw, 41svh), 372px);
+  z-index: 6;
+}
+
+.cinema-plane--qc .cinema-panel--qc-dark {
+  aspect-ratio: 1006 / 752;
+  height: auto;
+  border: 1px solid rgba(255, 224, 185, 0.28);
+  background: #141216;
+  box-shadow: -18px 20px 48px rgba(16, 12, 9, 0.48);
+  transform: rotateY(-18deg);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+}
+
+.cinema-plane--qc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49.9% 49.8%;
+  transform: scale(1.22);
+  transform-origin: 49.9% 49.8%;
+}
+
+/* Layer 2: Centered Dominant Portrait Cutout */
+.cinema-portrait-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.cinema-portrait-parallax {
+  will-change: transform;
+}
+
+/* Align face/nose bridge of asymmetric 974x1440 cutout dead-center with reticle axis */
+.cinema-portrait-offset {
+  transform: translateX(-63.5%);
+}
+
+.cinema-portrait-rise {
+  position: relative;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+}
+
+.cinema-portrait-aura {
+  position: absolute;
+  left: 63.5%;
+  bottom: 4%;
+  width: 96%;
+  height: 82%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 42% 48% at 50% 42%, rgba(248, 225, 190, 0.42) 0%, rgba(214, 168, 114, 0.16) 52%, transparent 80%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cinema-portrait-shadow {
+  filter: drop-shadow(0 18px 42px rgba(21, 16, 12, 0.24));
+}
+
+.cinema-portrait-img {
+  display: block;
+  width: auto;
+  height: clamp(540px, 86.5svh, 815px);
+  max-width: none;
+  object-fit: contain;
+  transform-origin: center bottom;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0, 0, 0, 0.55) 92%, rgba(0, 0, 0, 0.14) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0, 0, 0, 0.55) 92%, rgba(0, 0, 0, 0.14) 100%);
+  filter: contrast(1.02) saturate(0.92);
+}
+
+/* Layer 3: Layered Warm Atmospheric Sand-Bronze-Espresso Mist Clouds */
+.cinema-mist-clouds {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(320px, 46svh, 430px);
+  z-index: 17;
+  background:
+    radial-gradient(ellipse 38% 64% at 14% 72%, rgba(166, 140, 108, 0.56) 0%, rgba(132, 108, 82, 0.24) 54%, transparent 86%),
+    radial-gradient(ellipse 42% 62% at 88% 78%, rgba(140, 108, 76, 0.48) 0%, rgba(86, 65, 47, 0.22) 56%, transparent 88%),
+    radial-gradient(ellipse 56% 52% at 50% 88%, rgba(36, 28, 22, 0.65) 0%, transparent 82%);
+  pointer-events: none;
+}
+
+.cinema-plinth {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(245px, 35svh, 336px);
+  z-index: 18;
+  background:
+    radial-gradient(ellipse 48% 72% at 12% 100%, rgba(28, 21, 15, 0.94) 0%, rgba(84, 65, 48, 0.36) 58%, transparent 88%),
+    radial-gradient(ellipse 48% 72% at 88% 100%, rgba(22, 17, 13, 0.95) 0%, rgba(72, 56, 42, 0.36) 58%, transparent 88%),
+    linear-gradient(to top,
+      rgba(19, 15, 12, 0.99) 0%,
+      rgba(24, 19, 15, 0.92) 34%,
+      rgba(48, 38, 29, 0.56) 66%,
+      rgba(234, 228, 220, 0) 100%);
+  pointer-events: none;
+}
+
+/* Layer 4: Monumental Name Over Lower Chest + Crosshair Rule + Quiet HUD */
+.cinema-foreground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 24;
+  padding: 0 var(--gutter) clamp(16px, 2.2svh, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.3svh, 14px);
+}
+
+.cinema-signature {
+  width: 100%;
+  text-align: center;
+  will-change: transform;
+}
+
+.cinema-signature__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(56px, 9.5vw, 138px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: #f3ede4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 12px 34px rgba(14, 10, 7, 0.44);
+}
+
+.cinema-signature__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.04em;
+}
+
+.cinema-signature__word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.cinema-signature__dot {
+  display: inline-block;
+  color: #d4893c;
+  transform-origin: center bottom;
+}
+
+/* Symmetric Architectural Bottom Hairline + Crosshair Tick */
+.cinema-bottom-divider {
+  width: 100%;
+  max-width: 1344px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.cinema-bottom-divider__line {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg,
+      rgba(234, 228, 220, 0) 0%,
+      rgba(234, 228, 220, 0.24) 24%,
+      rgba(234, 228, 220, 0.24) 76%,
+      rgba(234, 228, 220, 0) 100%);
+}
+
+.cinema-bottom-divider__tick {
+  display: block;
+}
+
+/* Bottom Minimal Info & Project Switcher / Playback Pills */
+.cinema-hud {
+  width: 100%;
+  max-width: 1344px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cinema-hud__caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgba(243, 237, 228, 0.88);
+}
+
+.cinema-hud__chevron {
+  color: #d4893c;
+  font-weight: 700;
+}
+
+.cinema-hud__meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cinema-hud__ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #f3ede4;
+  border: 1px solid rgba(234, 228, 220, 0.26);
+  border-radius: var(--radius-sharp);
+  flex-shrink: 0;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.cinema-hud__ext:hover {
+  border-color: #d4893c;
+  color: #d4893c;
+}
+
+.cinema-hud__controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.cinema-hud__tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cinema-hud__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(243, 237, 228, 0.68);
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.cinema-hud__tab:hover {
+  color: #ffffff;
+}
+
+.cinema-hud__tab.is-active {
+  color: #ffffff;
+  border-bottom-color: #d4893c;
+}
+
+.cinema-hud__code {
+  color: #d4893c;
+  font-weight: 500;
+}
+
+.cinema-hud__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cinema-hud__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 11px;
+  background: rgba(243, 237, 228, 0.06);
+  border: 1px solid rgba(243, 237, 228, 0.26);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(243, 237, 228, 0.88);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.cinema-hud__pill:hover {
+  background: rgba(243, 237, 228, 0.14);
+  border-color: rgba(243, 237, 228, 0.6);
+  color: #ffffff;
+}
+
+/* Tablet Recomposition */
+@media (max-width: 1120px) {
+  .cinema-signature__title {
+    font-size: clamp(46px, 8.2vw, 94px);
+  }
+
+  .cinema-plane--ml {
+    left: 2%;
+    width: 38.5vw;
+  }
+
+  .cinema-plane--mm {
+    right: 2%;
+    width: 38.5vw;
+  }
+
+  .cinema-plane--back-dark {
+    left: 2%;
+    width: 26vw;
+  }
+
+  .cinema-plane--qc {
+    right: 2%;
+    width: 26vw;
+  }
+
+  .cinema-hud__label {
+    display: none;
+  }
+}
+
+/* Mobile Recomposition (390x844+) */
+@media (max-width: 767px) {
+  .cinema-stage {
+    min-height: 640px;
+  }
+
+  .cinema-reticle {
+    width: 320px;
+    height: 320px;
+    top: 34px;
+  }
+
+  .cinema-plane--back-left {
+    left: 6%;
+    top: 9%;
+    width: 41vw;
+  }
+
+  .cinema-plane--back-dash {
+    right: 6%;
+    top: 9%;
+    width: 41vw;
+  }
+
+  .cinema-plane--back-dark {
+    left: 3%;
+    top: 25.8%;
+    bottom: auto;
+    width: 38vw;
+  }
+
+  .cinema-plane--back-dark .cinema-panel {
+    aspect-ratio: 1006 / 752;
+    height: auto;
+    transform: rotateY(12deg);
+  }
+
+  .cinema-plane--ml {
+    left: 2.5%;
+    top: 13.5%;
+    width: 46.5vw;
+  }
+
+  .cinema-plane--ml .cinema-panel {
+    transform: rotateY(12deg);
+  }
+
+  .cinema-plane--mm {
+    right: 2.5%;
+    top: 13.5%;
+    width: 46.5vw;
+  }
+
+  .cinema-plane--mm .cinema-panel {
+    transform: rotateY(-12deg);
+  }
+
+  .cinema-plane--qc {
+    right: 3%;
+    top: 25.8%;
+    bottom: auto;
+    width: 38vw;
+  }
+
+  .cinema-plane--qc .cinema-panel--qc-dark {
+    aspect-ratio: 1006 / 752;
+    height: auto;
+    transform: rotateY(-12deg);
+  }
+
+  .cinema-window-bar {
+    height: 14px;
+    padding: 0 6px;
+  }
+
+  .cinema-window-title {
+    font-size: 7.5px;
+  }
+
+  .cinema-portrait-offset {
+    transform: translateX(-62%);
+  }
+
+  .cinema-portrait-img {
+    height: min(63.5svh, 536px);
+  }
+
+  .cinema-plinth {
+    height: clamp(230px, 37svh, 315px);
+  }
+
+  .cinema-foreground {
+    gap: 10px;
+    padding-bottom: 16px;
+  }
+
+  .cinema-signature__title {
+    white-space: normal;
+    font-size: clamp(44px, 13.8vw, 60px);
+    line-height: 0.88;
+  }
+
+  .cinema-signature__mask {
+    display: block;
+  }
+
+  .cinema-hud {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cinema-hud__caption {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    font-size: 10.5px;
+    gap: 7px;
+  }
+
+  .cinema-hud__meta {
+    max-width: calc(100vw - 84px);
+  }
+
+  .cinema-hud__controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cinema-hud__tabs {
+    gap: 10px;
+  }
+
+  .cinema-hud__tab {
+    padding: 4px 5px;
+    font-size: 12px;
+  }
+
+  .cinema-hud__label {
+    display: none;
+  }
+
+  .cinema-hud__pill {
+    min-height: 26px;
+    padding: 0 9px;
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  [data-scene-glow],
+  [data-scene-reticle],
+  [data-scene-portrait-rise],
+  [data-scene-aura],
+  [data-scene-proj],
+  [data-scene-plinth],
+  [data-scene-bottom-rule],
+  [data-scene-name-word],
+  [data-scene-dot],
+  [data-scene-hud],
+  .cinema-app [data-cinema-chrome] {
+    opacity: 1;
+    clip-path: none;
+    transition: none;
+  }
+
+  [data-scene-portrait-rise],
+  [data-scene-proj],
+  [data-scene-name-word],
+  [data-scene-dot],
+  [data-scene-hud],
+  .cinema-app [data-cinema-chrome] {
+    transform: none;
+  }
+}

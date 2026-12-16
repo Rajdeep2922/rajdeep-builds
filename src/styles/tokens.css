@@ -1,0 +1,31 @@
+:root {
+  /* Core Sunlit Plaster Architectural Palette */
+  --bg-plaster: #eae4dc;
+  --bg-plaster-bright: #f4efe7;
+  --bg-plaster-deep: #ddd4c6;
+  --bg-espresso: #151210;
+  --ink-primary: #191614;
+  --ink-secondary: #4a433d;
+  --ink-muted: #635b52;
+  --ink-plaster: #eae4dc;
+  --ink-plaster-muted: rgba(234, 228, 220, 0.72);
+
+  /* Signature & Technical Accents */
+  --accent-cobalt: #3b6592;
+  --accent-cobalt-ink: #2b4e75;
+  --accent-amber-rule: #c48341;
+  --accent-amber-ink: #8b541e;
+
+  /* Hairlines */
+  --hairline: rgba(25, 22, 20, 0.14);
+  --hairline-light: rgba(234, 228, 220, 0.18);
+
+  /* Typography Triad */
+  --font-display: 'Boska', Georgia, serif;
+  --font-sans: 'Satoshi', system-ui, sans-serif;
+  --font-mono: 'Chivo Mono', monospace;
+
+  /* Geometry & Layout */
+  --radius-sharp: 2px;
+  --gutter: clamp(18px, 3.6vw, 48px);
+}
